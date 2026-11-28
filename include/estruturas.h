@@ -1,0 +1,36 @@
+#ifndef ESTRUTURAS_H
+#define ESTRUTURAS_H
+
+typedef struct Ponto Ponto;
+typedef struct Aresta Aresta;
+typedef struct No No;
+typedef struct Grafo Grafo;
+
+typedef struct Ponto{
+    int id;
+    struct Aresta *ligacoesCidades;
+} Ponto;
+
+typedef struct No{
+    char nome[50];
+    struct No *esquerda;
+    struct No *direita;
+    double latitude;
+    double longitude;
+    int id;
+    Ponto* ponto;
+    struct No *antecessor;
+} No;
+
+typedef struct Aresta{
+    int idDestino;
+    struct Ponto *destino;
+    struct Aresta *proximaAresta;
+} Aresta;
+
+typedef struct Grafo{
+    int quantidadePontos;
+    No *raiz;
+} Grafo;
+
+#endif

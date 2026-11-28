@@ -1,40 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "../include/arvores.h"
 
-typedef struct Ponto Ponto;
-typedef struct Aresta Aresta;
-
-// => Definição de estruturas
-typedef struct Ponto{
-    int id;
-    struct Aresta *ligacoesCidades;
-} Ponto;
-
-typedef struct No{
-    char nome[50];
-    struct No *esquerda;
-    struct No *direita;
-    double latitude;
-    double longitude;
-    int id;
-    Ponto* ponto;
-    struct No *antecessor;
-} No;
-
-typedef struct Aresta{
-    int idDestino;
-    struct Ponto *destino;
-    struct Aresta *proximaAresta;
-} Aresta;
-
-typedef struct Grafo{
-    int quantidadePontos;
-    // Ponto *pontos;
-    No *raiz;
-} Grafo;
-
-// => Funções utilitárias (criação de objetos)
 Ponto *criarPonto(int id){
     Ponto *novoPonto = malloc(sizeof(Ponto));
     if(!novoPonto){ return NULL; }
@@ -54,20 +22,7 @@ Aresta *criarAresta(Ponto* destino){
     return novaAresta;
 }
 
-No *criarNo(char nome[50], double latitude, double longitude, int id, Ponto* ponto){
-    No *novoNo = malloc(sizeof(No));
-    if(!novoNo){ return NULL; }
 
-    strcpy(novoNo->nome, nome);
-    novoNo->latitude = latitude;
-    novoNo->longitude = longitude;
-    novoNo->id = id;
-    novoNo->esquerda = NULL;
-    novoNo->direita = NULL;
-    novoNo->ponto = ponto;
-    novoNo->antecessor = NULL;
-    return novoNo;
-}
 
 Grafo *criarGrafo(){
     Grafo *novoGrafo = malloc(sizeof(Grafo));
@@ -80,37 +35,7 @@ Grafo *criarGrafo(){
 }
 
 // => Funções relacionadas às árvores
-int inserirArvore(char nome[50], double latitude, double longitude, int id, No **raiz, Ponto* ponto){
-    if(!(*raiz)){
-        No *novoNo = criarNo(nome, latitude, longitude, id, ponto);
-        if(!novoNo){ return 0; }
 
-        (*raiz) = novoNo;
-        return 1;
-    }
-
-    if(id > (*raiz)->id){
-        return inserirArvore(nome, latitude, longitude, id, &(*raiz)->direita, ponto);
-    }
-
-    return inserirArvore(nome, latitude, longitude, id, &(*raiz)->esquerda, ponto);
-}
-
-No *buscarArvore(int id, No **raiz){
-    if(!(*raiz)){
-        return NULL;
-    }
-
-    if(id == (*raiz)->id){
-        return (*raiz);
-    }
-
-    if(id > (*raiz)->id){
-        return buscarArvore(id, &(*raiz)->direita);
-    }
-
-    return buscarArvore(id, &(*raiz)->esquerda);
-}
 
 void lerPrimeiraLinha(FILE *arquivo){
     char linha[255];
@@ -210,21 +135,6 @@ void carregarGrafos(Grafo **grafo){
 }
 
 // Percorre a árvore em ordem para mostrar os pontos salvos
-void mostrarPontos(No *raiz){
-    if(raiz){
-        mostrarPontos(raiz->esquerda);
-        printf(
-            "Ponto: [%d] %s\nLatitude: %.2f\nLongitude: %.2f\n", 
-            raiz->id,
-            raiz->nome,
-            raiz->latitude,
-            raiz->longitude
-        );
-        printf("\n");
-
-        mostrarPontos(raiz->direita);
-    }
-}
 
 // raizEstatica -> raiz que não muda (necessária para a busca)
 void mostrarRotas(No *raiz, No *raizEstatica){
