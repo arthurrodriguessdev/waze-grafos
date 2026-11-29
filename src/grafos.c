@@ -61,42 +61,30 @@ void carregarGrafo(Grafo **grafo){
     if(!pontosCSV){ return; }
 
     lerPrimeiraLinha(pontosCSV);
+
     char linhaCSV[255];
+    char *token = NULL;
+    char vetorValores[4][255];
+    int indiceVetor;
+
     long int idPontoGravar;
     char nomePontoGravar[255];
     double latitudePontoGravar, longitudePontoGravar;
 
     while(fgets(linhaCSV, sizeof(linhaCSV), pontosCSV)){
-        char *separador = strchr(linhaCSV, ',');
-        if(!separador){ continue; }
-        *separador = '\0';
+        token = strtok(linhaCSV, ",");
+        indiceVetor = 0;
 
-        char *nome = separador + 1;
-        char *separadorNome;
-        char *latitude;
-        if(*nome == '"'){
-            nome++;
-            separadorNome = strchr(nome, '"');
-            if(!separadorNome || separadorNome[1] != ','){ continue; }
-            *separadorNome = '\0';
-            latitude = separadorNome + 2;
-        } else {
-            separadorNome = strchr(nome, ',');
-            if(!separadorNome){ continue; }
-            *separadorNome = '\0';
-            latitude = separadorNome + 1;
+        while(token){
+            strcpy(vetorValores[indiceVetor], token);
+            indiceVetor++;
+            token = strtok(NULL, ",");
         }
 
-        char *separadorLatitude = strchr(latitude, ',');
-        if(!separadorLatitude){ continue; }
-        *separadorLatitude = '\0';
-        char *longitude = separadorLatitude + 1;
-        longitude[strcspn(longitude, "\r\n")] = '\0';
-
-        idPontoGravar = strtol(linhaCSV, NULL, 10);
-        strcpy(nomePontoGravar, nome);
-        latitudePontoGravar = strtod(latitude, NULL);
-        longitudePontoGravar = strtod(longitude, NULL);
+        idPontoGravar = strtol(vetorValores[0], NULL, 10);
+        strcpy(nomePontoGravar, vetorValores[1]);
+        latitudePontoGravar = atof(vetorValores[2]);
+        longitudePontoGravar = atof(vetorValores[3]);
 
         Ponto *novoPontoGravar = criarPonto(idPontoGravar);
         if(!novoPontoGravar){ return; }
