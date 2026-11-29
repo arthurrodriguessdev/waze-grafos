@@ -7,23 +7,23 @@ typedef struct No No;
 typedef struct Grafo Grafo;
 
 typedef struct Ponto{
-    int id;
+    long int id;
     struct Aresta *ligacoesCidades;
 } Ponto;
 
 typedef struct No{
-    char nome[50];
+    char nome[255];
     struct No *esquerda;
     struct No *direita;
     double latitude;
     double longitude;
-    int id;
+    long int id;
     Ponto* ponto;
     struct No *antecessor; // Serve apenas para o BFS, sendo possível reconstruir o caminho
 } No;
 
 typedef struct Aresta{
-    int idDestino;
+    long int idDestino;
     struct Ponto *destino;
     struct Aresta *proximaAresta;
 } Aresta;

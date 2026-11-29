@@ -8,7 +8,7 @@ int main(){
     carregarGrafo(&grafo);
 
     No *raiz = grafo->raiz, *noBuscado;
-    int idPontoBuscar, idOrigem, idDestino;
+    long int idPontoBuscar, idOrigem, idDestino;
     char opcao = ' ';
 
     while(opcao != 's'){
@@ -21,7 +21,7 @@ int main(){
             case 'r': mostrarRotas(raiz, raiz); break;
             case 'b':
                 printf("\nInforme o ID do ponto: ");
-                scanf("%d", &idPontoBuscar);
+                scanf("%ld", &idPontoBuscar);
 
                 noBuscado = buscarArvore(idPontoBuscar, &raiz);
                 if(noBuscado){
@@ -33,10 +33,10 @@ int main(){
                 break;
             case 'm':
                 printf("\nInforme o ID do ponto de origem: ");
-                scanf("%d", &idOrigem);
+                scanf("%ld", &idOrigem);
 
                 printf("Informe o ID do ponto de destino: ");
-                scanf("%d", &idDestino);
+                scanf("%ld", &idDestino);
 
                 encontrarMenorCaminho(
                     grafo->quantidadePontos,

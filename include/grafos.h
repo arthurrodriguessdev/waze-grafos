@@ -9,6 +9,6 @@ void carregarArestas(Grafo *grafo);
 void carregarGrafo(Grafo **grafo);
 Aresta *criarAresta(Ponto* destino);
 void mostrarRotas(No *raiz, No *raizEstatica);
-Ponto *criarPonto(int id);
+Ponto *criarPonto(long int id);
 
 #endif

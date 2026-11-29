@@ -3,7 +3,7 @@
 #include <string.h>
 #include "arvores.h"
 
-int inserirArvore(char nome[50], double latitude, double longitude, int id, No **raiz, Ponto* ponto){
+int inserirArvore(char nome[255], double latitude, double longitude, long int id, No **raiz, Ponto* ponto){
     if(!(*raiz)){
         No *novoNo = criarNo(nome, latitude, longitude, id, ponto);
         if(!novoNo){ return 0; }
@@ -19,7 +19,7 @@ int inserirArvore(char nome[50], double latitude, double longitude, int id, No *
     return inserirArvore(nome, latitude, longitude, id, &(*raiz)->esquerda, ponto);
 }
 
-No *buscarArvore(int id, No **raiz){
+No *buscarArvore(long int id, No **raiz){
     if(!(*raiz)){
         return NULL;
     }
@@ -35,7 +35,7 @@ No *buscarArvore(int id, No **raiz){
     return buscarArvore(id, &(*raiz)->esquerda);
 }
 
-No *criarNo(char nome[50], double latitude, double longitude, int id, Ponto* ponto){
+No *criarNo(char nome[255], double latitude, double longitude, long int id, Ponto* ponto){
     No *novoNo = malloc(sizeof(No));
     if(!novoNo){ return NULL; }
 
@@ -54,7 +54,7 @@ void mostrarPontos(No *raiz){
     if(raiz){
         mostrarPontos(raiz->esquerda);
         printf(
-            "Ponto: [%d] %s\nLatitude: %.2f\nLongitude: %.2f\n", 
+            "Ponto: [%ld] %s\nLatitude: %.2f\nLongitude: %.2f\n", 
             raiz->id,
             raiz->nome,
             raiz->latitude,

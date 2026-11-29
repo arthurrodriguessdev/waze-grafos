@@ -37,8 +37,8 @@ void carregarArestas(Grafo *grafo){
 
     lerPrimeiraLinha(conexoesEntrePontos);
 
-    int pontoIdOrigem = -1, pontoIdDestino = -1;
-    while(fscanf(conexoesEntrePontos, "%d,%d", &pontoIdOrigem, &pontoIdDestino) == 2){
+    long int pontoIdOrigem = -1, pontoIdDestino = -1;
+    while(fscanf(conexoesEntrePontos, "%ld,%ld", &pontoIdOrigem, &pontoIdDestino) == 2){
         No* noOrigem = buscarArvore(pontoIdOrigem, &grafo->raiz);
         No* noDestino = buscarArvore(pontoIdDestino, &grafo->raiz);
 
@@ -62,29 +62,41 @@ void carregarGrafo(Grafo **grafo){
 
     lerPrimeiraLinha(pontosCSV);
     char linhaCSV[255];
-    char *token = NULL;
-    char vetorValores[4][255]; // Vai armazenar os tokens (dados divididos)
-    int indiceVetor;
-
-    int idPontoGravar;
-    char nomePontoGravar[50];
+    long int idPontoGravar;
+    char nomePontoGravar[255];
     double latitudePontoGravar, longitudePontoGravar;
 
     while(fgets(linhaCSV, sizeof(linhaCSV), pontosCSV)){
-        token = strtok(linhaCSV, ",");
-        indiceVetor = 0;
+        char *separador = strchr(linhaCSV, ',');
+        if(!separador){ continue; }
+        *separador = '\0';
 
-        while(token){
-            strcpy(vetorValores[indiceVetor], token);
-            indiceVetor++;
-            token = strtok(NULL, ",");
+        char *nome = separador + 1;
+        char *separadorNome;
+        char *latitude;
+        if(*nome == '"'){
+            nome++;
+            separadorNome = strchr(nome, '"');
+            if(!separadorNome || separadorNome[1] != ','){ continue; }
+            *separadorNome = '\0';
+            latitude = separadorNome + 2;
+        } else {
+            separadorNome = strchr(nome, ',');
+            if(!separadorNome){ continue; }
+            *separadorNome = '\0';
+            latitude = separadorNome + 1;
         }
-        
-        // Faz o casting de char para os tipos esperados na struct "Ponto"
-        idPontoGravar = atoi(vetorValores[0]);
-        strcpy(nomePontoGravar, vetorValores[1]);
-        latitudePontoGravar = atof(vetorValores[2]);
-        longitudePontoGravar = atof(vetorValores[3]);
+
+        char *separadorLatitude = strchr(latitude, ',');
+        if(!separadorLatitude){ continue; }
+        *separadorLatitude = '\0';
+        char *longitude = separadorLatitude + 1;
+        longitude[strcspn(longitude, "\r\n")] = '\0';
+
+        idPontoGravar = strtol(linhaCSV, NULL, 10);
+        strcpy(nomePontoGravar, nome);
+        latitudePontoGravar = strtod(latitude, NULL);
+        longitudePontoGravar = strtod(longitude, NULL);
 
         Ponto *novoPontoGravar = criarPonto(idPontoGravar);
         if(!novoPontoGravar){ return; }
@@ -128,11 +140,11 @@ void mostrarRotas(No *raiz, No *raizEstatica){
         pontoInicial = raiz->ponto;
         arestaBase = pontoInicial->ligacoesCidades;
         if(arestaBase){
-            printf("Rotas do Ponto: [%d] %s\n", raiz->id, raiz->nome);
+            printf("Rotas do Ponto: [%ld] %s\n", raiz->id, raiz->nome);
 
             while(arestaBase != NULL){
                 noDestino = buscarArvore(arestaBase->idDestino, &raizEstatica);
-                printf("-> [%d] %s\n", noDestino->id, noDestino->nome);
+                printf("-> [%ld] %s\n", noDestino->id, noDestino->nome);
                 arestaBase = arestaBase->proximaAresta;
             }
 
@@ -143,7 +155,7 @@ void mostrarRotas(No *raiz, No *raizEstatica){
     }
 }
 
-Ponto *criarPonto(int id){
+Ponto *criarPonto(long int id){
     Ponto *novoPonto = malloc(sizeof(Ponto));
     if(!novoPonto){ return NULL; }
 

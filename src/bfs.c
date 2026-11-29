@@ -4,7 +4,7 @@
 #include "bfs.h"
 #include "arvores.h"
 
-int jaFoiVisitado(int visitados[], No *verificar, int quantidadeTotalVisitados){
+int jaFoiVisitado(long int visitados[], No *verificar, int quantidadeTotalVisitados){
     for(int i = 0; i < quantidadeTotalVisitados; i++){
         if(visitados[i] == verificar->id){
             return 1;
@@ -15,7 +15,7 @@ int jaFoiVisitado(int visitados[], No *verificar, int quantidadeTotalVisitados){
 }
 
 void exibirPonto(No *ponto){
-    printf("[%d] %s (LAT: %f, LONG: %f)\n",
+    printf("[%ld] %s (LAT: %f, LONG: %f)\n",
         ponto->id,
         ponto->nome,
         ponto->latitude,
@@ -49,9 +49,9 @@ int descobrirTamanhoCaminho(No *noDestino){
     return tamanhoCaminho;
 }
 
-void encontrarMenorCaminho(int quantidadeTotalPontos, int idOrigem, int idDestino, No **raiz){
+void encontrarMenorCaminho(int quantidadeTotalPontos, long int idOrigem, long int idDestino, No **raiz){
     No *filaVisitar[quantidadeTotalPontos]; // Fila que armazena os Nos que precisam ser visitados
-    int idVisitados[quantidadeTotalPontos]; // Armazena a lista de IDs de Nos que foram visitados
+    long int idVisitados[quantidadeTotalPontos]; // Armazena a lista de IDs de Nos que foram visitados
     No *origem = buscarArvore(idOrigem, raiz);
 
     if(!origem){ 
