@@ -19,7 +19,7 @@ typedef struct No{
     double longitude;
     int id;
     Ponto* ponto;
-    struct No *antecessor;
+    struct No *antecessor; // Serve apenas para o BFS, sendo possível reconstruir o caminho
 } No;
 
 typedef struct Aresta{

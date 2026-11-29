@@ -54,9 +54,12 @@ void encontrarMenorCaminho(int quantidadeTotalPontos, int idOrigem, int idDestin
     int idVisitados[quantidadeTotalPontos]; // Armazena a lista de IDs de Nos que foram visitados
     No *origem = buscarArvore(idOrigem, raiz);
 
-    if(!origem){ return; }
+    if(!origem){ 
+        printf("\nO ponto de origem não existe!\n");
+        return; 
+    }
 
-    int inicio = 0, fim = 0;
+    int inicio = 0, fim = 0, encontrouDestino = 0;
     filaVisitar[fim] = origem;
     idVisitados[inicio] = origem->id;
     fim++;
@@ -72,6 +75,7 @@ void encontrarMenorCaminho(int quantidadeTotalPontos, int idOrigem, int idDestin
             No *pilhaReconstruirCaminho[tamanhoCaminho];
             preencherPilhaCaminho(pilhaReconstruirCaminho, tamanhoCaminho - 1, noProcessar);
             exibirMenorCaminho(pilhaReconstruirCaminho, tamanhoCaminho);
+            encontrouDestino = 1;
             return;
         }
 
@@ -91,5 +95,9 @@ void encontrarMenorCaminho(int quantidadeTotalPontos, int idOrigem, int idDestin
 
             arestaBase = arestaBase->proximaAresta;
         }
+    }
+
+    if(!encontrouDestino){
+        printf("\nNão foi encontrado caminho entre estes dois pontos!\n");
     }
 }

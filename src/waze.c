@@ -1,11 +1,56 @@
 #include "../include/grafos.h"
 #include "../include/bfs.h"
+#include "../include/geral.h"
+#include "../include/arvores.h"
 
 int main(){
     Grafo *grafo;
     carregarGrafo(&grafo);
-    mostrarRotas(grafo->raiz, grafo->raiz);
 
-    encontrarMenorCaminho(grafo->quantidadePontos, 2, 100, &grafo->raiz);
+    No *raiz = grafo->raiz, *noBuscado;
+    int idPontoBuscar, idOrigem, idDestino;
+    char opcao = ' ';
+
+    while(opcao != 's'){
+        exibirMenu();
+        printf("Informe a opção: ");
+        scanf(" %c", &opcao);
+
+        switch(opcao){
+            case 'p': mostrarPontos(raiz); break;
+            case 'r': mostrarRotas(raiz, raiz); break;
+            case 'b':
+                printf("\nInforme o ID do ponto: ");
+                scanf("%d", &idPontoBuscar);
+
+                noBuscado = buscarArvore(idPontoBuscar, &raiz);
+                if(noBuscado){
+                    exibirPonto(noBuscado);
+                } else{
+                    printf("\nPonto não encontrado!\n");
+                }
+
+                break;
+            case 'm':
+                printf("\nInforme o ID do ponto de origem: ");
+                scanf("%d", &idOrigem);
+
+                printf("Informe o ID do ponto de destino: ");
+                scanf("%d", &idDestino);
+
+                encontrarMenorCaminho(
+                    grafo->quantidadePontos,
+                    idOrigem,
+                    idDestino,
+                    &raiz
+                );
+
+                break;
+
+            case 's': break;
+            default: printf("\n\nOPÇÃO INDISPONÍVEL!\n");
+        }
+    }
+
     return 0;
 }
