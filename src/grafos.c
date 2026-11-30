@@ -45,7 +45,9 @@ void carregarArestas(Grafo *grafo){
 
         if(noOrigem && noDestino){
             adicionarArestas(noOrigem->ponto, noDestino->ponto);
-            adicionarArestas(noDestino->ponto, noOrigem->ponto);
+
+            // TODO: descomentar para virar um grafo nao direcionado
+            // adicionarArestas(noDestino->ponto, noOrigem->ponto);
         }
     }
 
@@ -68,6 +70,7 @@ void carregarGrafo(Grafo **grafo){
     char vetorValores[4][255];
     int indiceVetor;
 
+    // Variáveis para armazenar valores lidos
     long int idPontoGravar;
     char nomePontoGravar[255];
     double latitudePontoGravar, longitudePontoGravar;
@@ -113,7 +116,6 @@ Aresta *criarAresta(Ponto* destino){
     if(!novaAresta){ return NULL; }
 
     novaAresta->destino = destino;
-    novaAresta->idDestino = novaAresta->destino->id;
     novaAresta->proximaAresta = NULL;
     return novaAresta;
 }
@@ -132,7 +134,7 @@ void mostrarRotas(No *raiz, No *raizEstatica){
             printf("Rotas do Ponto: [%ld] %s\n", raiz->id, raiz->nome);
 
             while(arestaBase != NULL){
-                noDestino = buscarArvore(arestaBase->idDestino, &raizEstatica);
+                noDestino = buscarArvore(arestaBase->destino->id, &raizEstatica);
                 printf("-> [%ld] %s\n", noDestino->id, noDestino->nome);
                 arestaBase = arestaBase->proximaAresta;
             }

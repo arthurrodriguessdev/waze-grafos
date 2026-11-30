@@ -23,14 +23,13 @@ typedef struct No{
 } No;
 
 typedef struct Aresta{
-    long int idDestino;
     struct Ponto *destino;
     struct Aresta *proximaAresta;
 } Aresta;
 
 typedef struct Grafo{
     int quantidadePontos;
-    int quantidadeAntecessoresLimpar; // Vai armazenar os nós que tiveram antecessores setados no BFS
+    int quantidadeAntecessoresLimpar; // Vai a quantidade os nós que tiveram antecessores setados no BFS
     No *raiz;
 } Grafo;
 

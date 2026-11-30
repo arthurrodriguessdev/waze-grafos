@@ -23,13 +23,17 @@ void exibirPonto(No *ponto){
     );
 }
 
+// Exibindo desempilhando os nós antecessores, na ordem correta
 void exibirMenorCaminho(No *pilhaMenorCaminho[], int tamanhoCaminho){
     printf("\n=== MENOR CAMINHO ENCONTRADO ===\n\n");
     for(int i = 0; i < tamanhoCaminho; i++){
         exibirPonto(pilhaMenorCaminho[i]);
     }
+
+    printf("\nQuantidade de pontos necessários: %d\n", tamanhoCaminho);
 }
 
+// Empilhando os nós antecessores de trás para frente
 void preencherPilhaCaminho(No *pilhaPreencher[], int indicePilha, No *noDestino){
     while(noDestino != NULL){
         pilhaPreencher[indicePilha] = noDestino;
@@ -49,6 +53,7 @@ int descobrirTamanhoCaminho(No *noDestino){
     return tamanhoCaminho;
 }
 
+// Seta o ponteiro "antecessor" do nó para NULL novamente (após bfs)
 void limparAntecessores(No **vetorAntecessoresLimpar, Grafo **grafo){
     for(int i = 0; i < (*grafo)->quantidadeAntecessoresLimpar; i++){
         vetorAntecessoresLimpar[i]->antecessor = NULL;
@@ -58,18 +63,20 @@ void limparAntecessores(No **vetorAntecessoresLimpar, Grafo **grafo){
 }
 
 void encontrarMenorCaminho(Grafo **grafo, long int idOrigem, long int idDestino, No **raiz, No **vetorAntecessoresLimpar){
-    int quantidadeTotalPontos= (*grafo)->quantidadePontos;
+    limparAntecessores(vetorAntecessoresLimpar, grafo);
 
-    No *filaVisitar[quantidadeTotalPontos]; // Fila que armazena os Nos que precisam ser visitados
-    long int idVisitados[quantidadeTotalPontos]; // Armazena a lista de IDs de Nos que foram visitados
+    // Busca os pontos para ver se existem
     No *origem = buscarArvore(idOrigem, raiz);
-
-    if(!origem){ 
-        printf("\nO ponto de origem não existe!\n");
+    No *destino = buscarArvore(idDestino, raiz);
+    if(!origem || !destino){ 
+        printf("\nO ponto de origem OU de destino informado não existe!\n");
         return; 
     }
 
+    No *filaVisitar[(*grafo)->quantidadePontos]; // Fila que armazena os NOS que precisam ser visitados
+    long int idVisitados[(*grafo)->quantidadePontos]; // Armazena a lista de IDs de NOS que foram visitados
     int inicio = 0, fim = 0, encontrouDestino = 0;
+
     filaVisitar[fim] = origem;
     idVisitados[inicio] = origem->id;
     fim++;
@@ -87,24 +94,26 @@ void encontrarMenorCaminho(Grafo **grafo, long int idOrigem, long int idDestino,
             exibirMenorCaminho(pilhaReconstruirCaminho, tamanhoCaminho);
             encontrouDestino = 1;
 
-            limparAntecessores(vetorAntecessoresLimpar, grafo);
             return;
         }
 
+        // Pego a lista de adjacência do nó que está sendo processado
         Aresta *arestaBase = noProcessar->ponto->ligacoesCidades;
         while(arestaBase != NULL){
-            No *noBuscar = buscarArvore(arestaBase->idDestino, raiz);
+            No *noBuscar = buscarArvore(arestaBase->destino->id, raiz);
 
             if(noBuscar){
                 if(!jaFoiVisitado(idVisitados, noBuscar, fim)){
+                    // Se não foi visitado, marco como visitado e para visitar
                     idVisitados[fim] = noBuscar->id;
-                    
                     filaVisitar[fim] = noBuscar;
+                    
+                    // O antecessor é o nó "pai" que tá sendo processado
                     noBuscar->antecessor = noProcessar;
 
+                    // Adicionando no vetor para limpar dps
                     vetorAntecessoresLimpar[(*grafo)->quantidadeAntecessoresLimpar] = noBuscar;
                     (*grafo)->quantidadeAntecessoresLimpar++;
-
                     fim++;
                 }
             }
@@ -116,6 +125,4 @@ void encontrarMenorCaminho(Grafo **grafo, long int idOrigem, long int idDestino,
     if(!encontrouDestino){
         printf("\nNão foi encontrado caminho entre estes dois pontos!\n");
     }
-
-    limparAntecessores(vetorAntecessoresLimpar, grafo);
 }
