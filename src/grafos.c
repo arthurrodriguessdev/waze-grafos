@@ -11,6 +11,7 @@ Grafo *criarGrafo(){
 
     // novoGrafo->pontos = NULL;
     novoGrafo->quantidadePontos = 0;
+    novoGrafo->quantidadeAntecessoresLimpar = 0;
     novoGrafo->raiz = NULL;
     return novoGrafo;
 }

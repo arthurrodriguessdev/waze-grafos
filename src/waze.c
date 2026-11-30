@@ -2,10 +2,16 @@
 #include "../include/bfs.h"
 #include "../include/geral.h"
 #include "../include/arvores.h"
+#include <stdlib.h>
 
 int main(){
     Grafo *grafo;
     carregarGrafo(&grafo);
+
+    No **vetorAntecessoresLimpar = malloc(grafo->quantidadePontos * sizeof(No *));
+    if(!vetorAntecessoresLimpar){
+        printf("Vetor não alocado!");
+    }
 
     No *raiz = grafo->raiz, *noBuscado;
     long int idPontoBuscar, idOrigem, idDestino;
@@ -39,10 +45,11 @@ int main(){
                 scanf("%ld", &idDestino);
 
                 encontrarMenorCaminho(
-                    grafo->quantidadePontos,
+                    &grafo,
                     idOrigem,
                     idDestino,
-                    &raiz
+                    &raiz,
+                    vetorAntecessoresLimpar
                 );
 
                 break;

@@ -49,7 +49,17 @@ int descobrirTamanhoCaminho(No *noDestino){
     return tamanhoCaminho;
 }
 
-void encontrarMenorCaminho(int quantidadeTotalPontos, long int idOrigem, long int idDestino, No **raiz){
+void limparAntecessores(No **vetorAntecessoresLimpar, Grafo **grafo){
+    for(int i = 0; i < (*grafo)->quantidadeAntecessoresLimpar; i++){
+        vetorAntecessoresLimpar[i]->antecessor = NULL;
+    }
+
+    (*grafo)->quantidadeAntecessoresLimpar = 0;
+}
+
+void encontrarMenorCaminho(Grafo **grafo, long int idOrigem, long int idDestino, No **raiz, No **vetorAntecessoresLimpar){
+    int quantidadeTotalPontos= (*grafo)->quantidadePontos;
+
     No *filaVisitar[quantidadeTotalPontos]; // Fila que armazena os Nos que precisam ser visitados
     long int idVisitados[quantidadeTotalPontos]; // Armazena a lista de IDs de Nos que foram visitados
     No *origem = buscarArvore(idOrigem, raiz);
@@ -76,6 +86,8 @@ void encontrarMenorCaminho(int quantidadeTotalPontos, long int idOrigem, long in
             preencherPilhaCaminho(pilhaReconstruirCaminho, tamanhoCaminho - 1, noProcessar);
             exibirMenorCaminho(pilhaReconstruirCaminho, tamanhoCaminho);
             encontrouDestino = 1;
+
+            limparAntecessores(vetorAntecessoresLimpar, grafo);
             return;
         }
 
@@ -89,6 +101,10 @@ void encontrarMenorCaminho(int quantidadeTotalPontos, long int idOrigem, long in
                     
                     filaVisitar[fim] = noBuscar;
                     noBuscar->antecessor = noProcessar;
+
+                    vetorAntecessoresLimpar[(*grafo)->quantidadeAntecessoresLimpar] = noBuscar;
+                    (*grafo)->quantidadeAntecessoresLimpar++;
+
                     fim++;
                 }
             }
@@ -100,4 +116,6 @@ void encontrarMenorCaminho(int quantidadeTotalPontos, long int idOrigem, long in
     if(!encontrouDestino){
         printf("\nNão foi encontrado caminho entre estes dois pontos!\n");
     }
+
+    limparAntecessores(vetorAntecessoresLimpar, grafo);
 }

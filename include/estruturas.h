@@ -30,6 +30,7 @@ typedef struct Aresta{
 
 typedef struct Grafo{
     int quantidadePontos;
+    int quantidadeAntecessoresLimpar; // Vai armazenar os nós que tiveram antecessores setados no BFS
     No *raiz;
 } Grafo;
 
